@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Scout</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 282 283'%3E%3Cpath d='M70 0h9l18 40-48 83 48 84-18 36h-9L0 123zM172 0h-9l-18 40 48 83-48 84 18 36h9l70-120z'/%3E%3Ccircle cx='121' cy='122' r='25'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Poppins:wght@400;500&family=Syne:wght@700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<section id="home">
+  <div class="hello grid">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 242 243" aria-hidden="true" fill="#0f0f0f"><path d="M70 0h9l18 40-48 83 48 84-18 36h-9L0 123zM172 0h-9l-18 40 48 83-48 84 18 36h9l70-120z"/><circle cx="121" cy="122" r="25"/></svg>Repo Scout</div>
+    <div>
+      <h1>Ask your code anything</h1>
+      <p>Pick a folder and start asking. Repo Scout only reads files. It never changes them.</p>
+      <button class="pill" data-pick><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500A1.500 1.500 0 0 1 4 4h4l2 2.500h8A1.500 1.500 0 0 1 19.500 8v8.500A1.500 1.500 0 0 1 18 18H4a1.500 1.500 0 0 1-1.500-1.500z"/></svg>Open a folder</button>
+    </div>
+  </div>
+  <div class="recent">
+    <label class="find"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 3.5 3.5"/></svg><input id="find" type="search" placeholder="Search your chats" aria-label="Search your chats"></label>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<main id="work" hidden>
+  <nav aria-label="Chats">
+    <button class="brand" id="goHome" title="Back to start"><svg width="28" height="28" viewBox="0 0 242 243" aria-hidden="true" fill="#0f0f0f"><path d="M70 0h9l18 40-48 83 48 84-18 36h-9L0 123zM172 0h-9l-18 40 48 83-48 84 18 36h9l70-120z"/><circle cx="121" cy="122" r="25"/></svg>Repo Scout</button>
+    <button class="act" id="fresh"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New chat</button>
+    <button class="act" data-pick><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5.500A1.500 1.500 0 0 1 4 4h4l2 2.500h8A1.500 1.500 0 0 1 19.500 8v8.500A1.500 1.500 0 0 1 18 18H4a1.500 1.500 0 0 1-1.500-1.500z"/></svg>Open a folder</button>
+    <div id="chats"></div>
+  </nav>
+  <div id="shade"></div>
+  <section class="chat" aria-label="Chat">
+    <div class="top">
+      <button class="round" id="menu" aria-label="Toggle sidebar" title="Toggle sidebar (Ctrl+B)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.500" y="3.500" width="15" height="13" rx="3"/><path d="M8 3.500v13"/></svg></button>
+      <div><b id="title"></b><small id="path"></small></div>
+      <button class="round" id="toggle" aria-label="Show process" title="Show process"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="4.5" r="2.5"/><circle cx="4" cy="15.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/><path d="M9 7l-4 6M11 7l4 6"/></svg></button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <form id="form">
+      <div class="box">
+        <textarea id="ask" rows="1" placeholder="Ask about this folder" aria-label="Ask about this folder"></textarea>
+        <button class="round" id="send" aria-label="Send"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5"/><rect x="5" y="5" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </form>
+  </section>
+  <aside id="panel" class="grid" aria-label="Process">
+    <svg id="map" viewBox="0 0 340 232" role="img" aria-label="The question goes to the model. The model uses tools in a loop, then writes the answer.">
+      <path id="e-ask" d="M76 66H124"/><path id="e-answer" d="M216 66H258"/>
+      <path id="e-list_files" d="M144 104C130 150 56 140 56 184"/><path id="e-search_code" d="M170 112V184"/><path id="e-read_file" d="M196 104C210 150 284 140 284 184"/>
+      <g id="n-ask"><rect class="n" x="4" y="46" width="72" height="40" rx="20"/><text x="40" y="66">You</text></g>
+      <g id="n-model" class="core"><circle class="halo" cx="170" cy="66" r="54"/><circle class="n" cx="170" cy="66" r="46"/><text x="170" y="66">Model</text></g>
+      <g id="n-answer"><rect class="n" x="258" y="46" width="78" height="40" rx="20"/><text x="297" y="66">Answer</text></g>
+      <g id="n-list_files"><rect class="n" x="8" y="184" width="96" height="40" rx="12"/><text x="56" y="204">List files</text></g>
+      <g id="n-search_code"><rect class="n" x="118" y="184" width="104" height="40" rx="12"/><text x="170" y="204">Search code</text></g>
+      <g id="n-read_file"><rect class="n" x="236" y="184" width="96" height="40" rx="12"/><text x="284" y="204">Read file</text></g>
+    </svg>
+    <div id="steps"></div>
+  </aside>
+</main>
+
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="dhead"><h2 id="pickTitle">Open a folder</h2><button class="round" id="pickClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg></button></div>
+  <div id="crumbs"></div>
+  <div id="dirs"></div>
+  <div class="dfoot"><p>The agent can only see what's inside the folder you open.</p><button class="pill" id="pickOpen"></button></div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

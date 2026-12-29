@@ -57,4 +57,4 @@ cargo test
 
 ## License
 
-[MIT](LICENSE). The Codynn name and logo are not covered by this license. Replace them if you publish your own version.
+[MIT](LICENSE).

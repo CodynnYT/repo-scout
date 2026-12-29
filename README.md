@@ -2,10 +2,6 @@
 
 A local AI agent that answers questions about any code folder. Built in Rust with [Rig](https://github.com/0xPlaygrounds/rig), [Axum](https://github.com/tokio-rs/axum) and [Ollama](https://ollama.com).
 
-<!-- Add a screenshot: ![Repo Scout](docs/screenshot.png) -->
-
-Watch the full build: YOUR_VIDEO_LINK
-
 ## Features
 
 - Lists, searches and reads files to find real answers
